@@ -19,28 +19,9 @@
     <meta name="theme-color" content="#1B2A4A">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS para un diseño moderno y rápido -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        // Colores corporativos (ver css/styles.css)
-                        navy: '#1B2A4A',
-                        amarillo: '#FFE600',
-                        azul: '#2E6FCF',
-                        'azul-claro': '#4A90E2',
-                        arena: '#F8FAFC'
-                    },
-                    fontFamily: {
-                        sans: ['"Open Sans"', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Estilos Tailwind compilados (colores corporativos: navy, amarillo, azul,
+         azul-claro, arena). Se sirven desde el sitio, sin depender de un CDN. -->
+    <link rel="stylesheet" href="css/guia.css">
 </head>
 <body class="bg-arena text-navy font-sans antialiased min-h-screen flex flex-col justify-between">
 

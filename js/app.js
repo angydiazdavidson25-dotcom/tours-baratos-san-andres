@@ -54,7 +54,7 @@ const TOURS = [
     {
         id: 6, name: "Semi-Submarino", price: 110000,
         schedule: "Varias salidas (1.5 Horas)", checkIn: "15 min antes",
-        meetingPoint: "Muelle Toninos, San Andres",
+        meetingPoint: "Marina Portofino, San Andres",
         category: "aventura", emoji: "\u{1F50D}",
         description: "Observa los arrecifes de coral y la vida marina sin mojarte a traves de ventanas panoramicas bajo el agua.",
         included: ["Recorrido de 1.5 horas", "Vista submarina panoramica", "Guia narrador", "Parada de snorkel opcional"],
@@ -64,7 +64,7 @@ const TOURS = [
         id: 7, name: "Noche Blanca", price: 245000,
         schedule: "7:00 PM - 10:00 PM", checkIn: "6:30 PM",
         meetingPoint: "Marina Portofino, San Andres",
-        category: "fiesta", emoji: "â­•",
+        category: "fiesta", emoji: "\u{2B50}",
         description: "La experiencia VIP de San Andres: cena buffet con mariscos, bar abierto premium y fiesta en crucero bajo las estrellas. Dress code: todo blanco.",
         included: ["Cena buffet (mariscos y carnes)", "Bar abierto premium (toda la noche)", "DJ y musica en vivo", "Crucero por la bahia", "Evento exclusivo"],
         notIncluded: ["Transporte terrestre al punto de encuentro", "Dress code: ropa blanca (obligatorio)", "Propinas"]
@@ -72,16 +72,16 @@ const TOURS = [
     {
         id: 8, name: "Buceo (Mini-curso)", price: 110000,
         schedule: "Manana / Tarde (3 horas)", checkIn: "30 min antes",
-        meetingPoint: "Centro de Buceo, San Andres",
+        meetingPoint: "Recogida en tu hotel",
         category: "aventura", emoji: "\u{1F93F}",
         description: "Mini-curso de buceo con instructores certificados PADI. No necesitas experiencia previa. Incluye teoria, practica y 1 inmersion hasta 12 metros.",
-        included: ["Instructor PADI certificado", "Equipo completo de buceo", "Clase teorica", "1 inmersion hasta 12m", "Seguro de buceo", "Certificado de participacion"],
-        notIncluded: ["Fotos y videos submarinos", "Transporte al centro de buceo", "Inmersiones adicionales", "Propinas"]
+        included: ["Recogida en hotel", "Instructor PADI certificado", "Equipo completo de buceo", "Clase teorica", "1 inmersion hasta 12m", "Seguro de buceo", "Certificado de participacion"],
+        notIncluded: ["Fotos y videos submarinos", "Inmersiones adicionales", "Propinas"]
     },
     {
         id: 9, name: "Parasail", price: 220000,
         schedule: "Turnos cada hora", checkIn: "15 min antes del turno",
-        meetingPoint: "Playa de Spratt Bight, San Andres",
+        meetingPoint: "Muelle Toninos, San Andres",
         category: "aventura", emoji: "\u{1FA82}",
         description: "Vuela sobre el mar de San Andres en parasail. 15 minutos de vuelo a 100 metros de altura con vista panoramica de toda la isla.",
         included: ["Vuelo de 15 minutos", "Equipo de seguridad completo", "Lancha de arrastre", "Instructor profesional", "Chaleco salvavidas"],
@@ -120,10 +120,12 @@ const TOURS = [
 const POLICIES = {
     title: "POLITICAS DE CANCELACION Y CONDICIONES",
     items: [
-        "Cancelacion gratuita hasta 24 horas antes del tour.",
-        "Cancelacion con menos de 24 horas: se cobra el 50% del valor total.",
-        "No-show (no presentarse): no hay reembolso.",
+        "Cancelacion con mas de 24 horas de anticipacion: sin penalidad.",
+        "Cancelacion con menos de 24 horas: no aplica reembolso.",
+        "No-show (no presentarse): se pierde la reserva, no hay reembolso.",
+        "Reprogramacion sin costo, segun disponibilidad del tour.",
         "En caso de mal clima, el tour se reprograma sin costo adicional.",
+        "Los tours no son transferibles ni endosables.",
         "Menores de edad deben estar acompanados por un adulto responsable.",
         "Presentar documento de identidad original el dia del tour.",
         "Tours sujetos a disponibilidad y condiciones climaticas.",
@@ -159,6 +161,14 @@ function getTodayStr() {
     const m = String(today.getMonth() + 1).padStart(2, '0');
     const d = String(today.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
+}
+
+// Fecha local (YYYY-MM-DD) desplazada N dias. No usar toISOString(): eso da la
+// fecha en UTC y en Colombia (UTC-5) despues de las 7 PM ya es "manana" en UTC.
+function localDateStr(offsetDays) {
+    const d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
 // ===== CRM STORAGE =====
@@ -251,8 +261,7 @@ let currentTour = null;
 function addToCart(tourId) {
     const tour = TOURS.find(t => t.id === tourId);
     if (!tour) return;
-    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-    cart.push({ tourId: tour.id, date: tomorrow.toISOString().split('T')[0], qty: 1 });
+    cart.push({ tourId: tour.id, date: localDateStr(1), qty: 1 });
     updateCartBadge(); renderCartItems(); updateSummary();
 }
 
@@ -271,8 +280,7 @@ function updateCartBadge() {
 function renderCartItems() {
     const container = document.getElementById('cartItemsList');
     if (!container) return;
-    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-    const minDate = tomorrow.toISOString().split('T')[0];
+    const minDate = localDateStr(1);
     if (cart.length === 0) {
         container.innerHTML = '<p style="text-align:center;color:#64748B;padding:12px;font-size:0.85rem;">No hay tours. Usa "Agregar otro tour".</p>';
         return;
@@ -333,8 +341,7 @@ function openBooking(tourId) {
 
     // Reset cart and add this tour
     cart = [];
-    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-    cart.push({ tourId: tour.id, date: tomorrow.toISOString().split('T')[0], qty: 1 });
+    cart.push({ tourId: tour.id, date: localDateStr(1), qty: 1 });
 
     document.getElementById('modalTourName').textContent = 'Reserva de Tours';
     document.getElementById('modalTourPrice').textContent = cart.length + ' tour(es) seleccionado(s)';
@@ -346,6 +353,7 @@ function openBooking(tourId) {
 
     document.getElementById('bookingModal').classList.add('active');
     document.body.style.overflow = 'hidden';
+    getFirebaseDb().catch(function() {}); // preload so the booking is sent fast
 }
 
 function closeBooking() {
@@ -386,10 +394,10 @@ function getBookingTotal() {
     return subtotal + surcharge;
 }
 
-// ===== BOLD CONFIG =====
-// IMPORTANT: Replace with your real Bold API Key from https://bold.co (Mi Negocio > Integraciones)
-const BOLD_API_KEY = 'TU_API_KEY_BOLD'; // Change to your real key
-const BOLD_REDIRECT_URL = window.location.origin + '/index.html';
+// ===== PAGO CON TARJETA =====
+// El pago con tarjeta se hace con un link de pago Bold que el equipo envia por
+// WhatsApp. (Una integracion directa con Bold necesita un servidor que firme
+// cada pago con la llave secreta; no se puede hacer de forma segura solo en la web.)
 
 // ===== CARD SURCHARGE =====
 const CARD_SURCHARGE_PERCENT = 7; // 7% recargo por pago con tarjeta
@@ -404,7 +412,7 @@ document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
         if (this.value === 'tarjeta') {
             boldInfo.style.display = 'block';
             surchargeRow.style.display = 'flex';
-            btnText.innerHTML = 'Pagar con Bold <i class="fas fa-credit-card"></i>';
+            btnText.innerHTML = 'Reservar y pedir link de pago <i class="fas fa-credit-card"></i>';
         } else {
             boldInfo.style.display = 'none';
             surchargeRow.style.display = 'none';
@@ -481,16 +489,18 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
         hotel: document.getElementById('bookHotel').value || '',
         notes: document.getElementById('bookNotes').value || '',
         payMethod: payMethod,
-        status: payMethod === 'tarjeta' ? 'procesando_pago' : 'pendiente',
+        status: 'pendiente',
         createdAt: new Date().toISOString(),
     };
 
-    // Save to CRM
+    // Save locally (for the PDF) and send to the admin CRM (Firebase)
     CRM.saveReservation(reservation);
+    sendReservationToCloud(reservation);
 
-    // If card payment, redirect to Bold
+    // Card payment: the team sends a Bold payment link by WhatsApp
     if (payMethod === 'tarjeta') {
-        launchBoldCheckout(reservation);
+        closeBooking();
+        showPaymentInstructions(reservation);
         return;
     }
 
@@ -498,88 +508,48 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     showBookingSuccess(reservation);
 });
 
-// ===== BOLD CHECKOUT =====
-function launchBoldCheckout(reservation) {
-    const reference = reservation.code + '-' + Date.now();
+// ===== ENVIO DE RESERVAS AL CRM (Firebase) =====
+// Las reservas de la web se escriben en "reservas_web/<codigo>" y el panel admin
+// las importa automaticamente. Requiere llenar js/firebase-config.js.
+var tbFirebaseDbPromise = null;
 
-    // Save reference for later verification
-    CRM.updateReservation(reservation.code, { boldReference: reference });
+function loadScriptOnce(src) {
+    return new Promise(function(resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+    });
+}
 
-    // Get saved Bold API key
-    const savedKey = localStorage.getItem('tb_bold_key') || BOLD_API_KEY;
-
-    try {
-        // Bold Payment Link approach (most reliable for small businesses)
-        // Option 1: Bold Checkout Button (if SDK loaded)
-        if (typeof BoldCheckout !== 'undefined') {
-            BoldCheckout.open({
-                orderId: reference,
-                currency: 'COP',
-                amount: reservation.total,
-                apiKey: savedKey,
-                redirectionUrl: BOLD_REDIRECT_URL + '?ref=' + reservation.code,
-                description: reservation.tourName + ' x' + reservation.qty + ' - Tours Baratos',
-                tax: 0,
-                customer: {
-                    email: reservation.clientEmail || '',
-                    fullName: reservation.clientName,
-                    phone: reservation.clientPhone,
-                    documentNumber: reservation.clientDoc
-                }
-            }, function(response) {
-                if (response && (response.status === 'approved' || response.status === 'APPROVED')) {
-                    CRM.updateReservation(reservation.code, {
-                        status: 'pagado',
-                        boldTransactionId: response.transactionId || response.id,
-                        paidAt: new Date().toISOString()
-                    });
-                    closeBooking();
-                    showBookingSuccess(reservation, true);
-                } else {
-                    CRM.updateReservation(reservation.code, { status: 'pendiente' });
-                    closeBooking();
-                    showBookingSuccess(reservation, false);
-                }
-            });
-            return;
-        }
-
-        // Option 2: Bold Payment Link (fallback - generates link)
-        // Build Bold payment link URL
-        const boldLinkBase = 'https://checkout.bold.co/payment/';
-        const boldParams = new URLSearchParams({
-            apiKey: savedKey,
-            amount: reservation.total,
-            currency: 'COP',
-            reference: reference,
-            description: `${reservation.tourName} x${reservation.qty} personas`,
-            redirectionUrl: BOLD_REDIRECT_URL + '?bold_ref=' + reservation.code,
-            customerName: reservation.clientName,
-            customerEmail: reservation.clientEmail || '',
-            customerPhone: reservation.clientPhone
-        });
-
-        // If Bold key is configured, try the checkout link
-        if (savedKey && savedKey !== 'TU_API_KEY_BOLD') {
-            const paymentUrl = boldLinkBase + '?' + boldParams.toString();
-            CRM.updateReservation(reservation.code, { status: 'procesando_pago' });
-            closeBooking();
-            window.open(paymentUrl, '_blank');
-            showBookingSuccess(reservation, false);
-            return;
-        }
-
-        // Option 3: No Bold key configured - show manual payment instructions
-        CRM.updateReservation(reservation.code, { status: 'pendiente', payMethod: 'tarjeta_pendiente' });
-        closeBooking();
-        showPaymentInstructions(reservation);
-
-    } catch (err) {
-        console.warn('Bold checkout error:', err);
-        CRM.updateReservation(reservation.code, { status: 'pendiente', payMethod: 'tarjeta_pendiente' });
-        closeBooking();
-        showPaymentInstructions(reservation);
+function getFirebaseDb() {
+    var cfg = window.TB_FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || !cfg.databaseURL) {
+        return Promise.reject(new Error('Firebase no configurado (js/firebase-config.js)'));
     }
+    if (!tbFirebaseDbPromise) {
+        var base = 'https://www.gstatic.com/firebasejs/9.23.0/';
+        tbFirebaseDbPromise = (window.firebase ? Promise.resolve() :
+            loadScriptOnce(base + 'firebase-app-compat.js').then(function() {
+                return loadScriptOnce(base + 'firebase-database-compat.js');
+            })
+        ).then(function() {
+            var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+            return app.database();
+        }).catch(function(err) { tbFirebaseDbPromise = null; throw err; });
+    }
+    return tbFirebaseDbPromise;
+}
+
+function sendReservationToCloud(reservation) {
+    var data = JSON.parse(JSON.stringify(reservation)); // drop undefined values
+    data.origen = 'web';
+    return getFirebaseDb().then(function(db) {
+        return db.ref('reservas_web/' + reservation.code).set(data);
+    }).then(function() {
+        CRM.updateReservation(reservation.code, { cloudSynced: true });
+    }).catch(function(err) {
+        console.warn('No se pudo enviar la reserva al CRM:', err && err.message);
+    });
 }
 
 // ===== MANUAL PAYMENT INSTRUCTIONS (fallback) =====
@@ -596,16 +566,7 @@ function showPaymentInstructions(reservation) {
     );
     document.getElementById('successWhatsapp').href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
 
-    // Store notification
-    const notifications = JSON.parse(localStorage.getItem('tb_notifications') || '[]');
-    notifications.unshift({
-        type: 'payment_request',
-        code: reservation.code,
-        message: `${reservation.clientName} quiere pagar con tarjeta: ${reservation.code} - ${formatCOP(reservation.total)}. Enviar link Bold.`,
-        timestamp: new Date().toISOString(),
-        read: false
-    });
-    localStorage.setItem('tb_notifications', JSON.stringify(notifications));
+    trackEvent('purchase', 'booking', reservation.tourName, reservation.total);
 
     document.getElementById('successModal').classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -641,30 +602,6 @@ function showBookingSuccess(reservation, isPaid) {
 
     // Track conversion in Analytics
     trackEvent('purchase', 'booking', reservation.tourName, reservation.total);
-
-    // Auto-send admin notification via WhatsApp API link (opens in background)
-    const adminMsg = encodeURIComponent(
-        `NUEVA RESERVA!\n\n` +
-        `Codigo: ${reservation.code}\n` +
-        `Tour: ${reservation.tourName}\n` +
-        `Fecha: ${reservation.tourDate}\n` +
-        `Cliente: ${reservation.clientName}\n` +
-        `Tel: ${reservation.clientPhone}\n` +
-        `Personas: ${reservation.qty}\n` +
-        `Total: ${formatCOP(reservation.total)}\n` +
-        `Pago: ${paidLabel}\n` +
-        `Hotel: ${reservation.hotel}`
-    );
-    // Store notification for admin panel
-    const notifications = JSON.parse(localStorage.getItem('tb_notifications') || '[]');
-    notifications.unshift({
-        type: 'new_booking',
-        code: reservation.code,
-        message: `Nueva reserva ${reservation.code} - ${reservation.tourName} - ${reservation.clientName} - ${formatCOP(reservation.total)}`,
-        timestamp: new Date().toISOString(),
-        read: false
-    });
-    localStorage.setItem('tb_notifications', JSON.stringify(notifications));
 }
 
 function closeSuccess() {
@@ -770,7 +707,7 @@ function downloadVoucherPDF(reservationData) {
         txt('Email: ' + (r.clientEmail || '-'), R, y);
         y += 5.5;
         txt('Hotel: ' + (r.hotel || 'No indicado'), L, y);
-        var payLabel = r.payMethod === 'nequi' ? 'Nequi/Daviplata' : r.payMethod === 'tarjeta' ? 'Tarjeta' : 'Efectivo';
+        var payLabel = r.payMethod === 'nequi' ? 'Nequi/Daviplata' : r.payMethod === 'tarjeta' ? 'Tarjeta (link Bold)' : 'Efectivo';
         txt('Pago: ' + payLabel, R, y);
         y += 12;
 
@@ -1040,54 +977,11 @@ window.addEventListener('DOMContentLoaded', () => {
     populateAddTourSelect();
 });
 
-// ===== CHECK BOLD RETURN =====
-(function checkBoldReturn() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const boldRef = urlParams.get('bold_ref');
-    const boldTxId = urlParams.get('bold-tx-id') || urlParams.get('id') || urlParams.get('transactionId');
-
-    if (boldRef || boldTxId) {
-        const reservations = CRM.getReservations();
-        let res = null;
-
-        if (boldRef) {
-            res = reservations.find(r => r.code === boldRef);
-        } else {
-            res = reservations.find(r => r.status === 'procesando_pago');
-        }
-
-        if (res) {
-            CRM.updateReservation(res.code, {
-                status: 'pagado',
-                boldTransactionId: boldTxId || 'confirmed',
-                paidAt: new Date().toISOString()
-            });
-
-            // Notification for admin
-            const notifications = JSON.parse(localStorage.getItem('tb_notifications') || '[]');
-            notifications.unshift({
-                type: 'payment_confirmed',
-                code: res.code,
-                message: `PAGO CONFIRMADO via Bold: ${res.code} - ${res.clientName} - ${formatCOP(res.total)}`,
-                timestamp: new Date().toISOString(),
-                read: false
-            });
-            localStorage.setItem('tb_notifications', JSON.stringify(notifications));
-
-            showBookingSuccess(res, true);
-        }
-        // Clean URL
-        window.history.replaceState({}, document.title, window.location.pathname);
-    }
-})();
-
 // ===== REMINDER SYSTEM =====
 const ReminderSystem = {
     checkReminders() {
         const reservations = CRM.getReservations();
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        const tomorrowStr = tomorrow.toISOString().split('T')[0];
+        const tomorrowStr = localDateStr(1);
 
         return reservations.filter(r =>
             r.tourDate === tomorrowStr &&
