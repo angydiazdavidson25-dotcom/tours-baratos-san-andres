@@ -1,21 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://touresbaratos.com/</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://touresbaratos.com/links.html</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://touresbaratos.com/guia.html</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+<url><loc>https://touresbaratos.com/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/johnny-cay-acuario/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/platino-ponton-rocky-cay/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/ponton-deluxe/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/ponton-gold/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/semisubmarino/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/snorkel/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/buceo-principiantes/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/noche-blanca-catamaran/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/parasailing/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/yate-rumba/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/amanecer-en-ponton/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/vuelta-a-la-isla-chiva/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/san-andres/ponton-privado/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/pass-day-playa-blanca/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/acuario-xpress-islas-del-rosario/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/full-day-islas-del-rosario/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/atardecer-romantico-bocachica/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/chiva-rumbera/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/city-tour-castillo-san-felipe/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/bahia-nocturna/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/volcan-del-totumo/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/baru-terrestre-mapaches/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/plancton-luminoso-playa-tranquila/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/aviario-nacional-playa-blanca/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/playa-tranquila-mapaches/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/circuito-caribe-barranquilla-santa-marta/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/playa-tranquila-oceanario-mapaches/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/fenix-beach-tierra-bomba/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/buceo-islas-del-rosario/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/bora-bora-beach-club/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/yates-privados/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/cartagena/club-nissi-beach-islas-del-rosario/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://touresbaratos.com/guia.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
