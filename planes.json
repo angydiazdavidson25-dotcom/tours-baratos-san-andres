@@ -1,0 +1,392 @@
+[
+ {
+  "id": "johnny",
+  "nombre": "Johnny Cay + Acuario",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/johnny-cay-acuario/",
+  "precio": "$75.000",
+  "portada": "portadas/johnny-cay-acuario.jpg",
+  "etiquetas": [
+   "mar",
+   "familia"
+  ]
+ },
+ {
+  "id": "platino",
+  "nombre": "Platino",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/platino-ponton-rocky-cay/",
+  "precio": "$85.000",
+  "portada": "portadas/platino-ponton-rocky-cay.jpg",
+  "etiquetas": [
+   "mar",
+   "familia"
+  ]
+ },
+ {
+  "id": "deluxe",
+  "nombre": "Pontón Deluxe",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/ponton-deluxe/",
+  "precio": "$120.000",
+  "portada": "portadas/ponton-deluxe.jpg",
+  "etiquetas": [
+   "mar",
+   "pareja",
+   "familia"
+  ]
+ },
+ {
+  "id": "gold",
+  "nombre": "Pontón Gold",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/ponton-gold/",
+  "precio": "$170.000",
+  "portada": "portadas/ponton-gold.jpg",
+  "etiquetas": [
+   "mar",
+   "pareja",
+   "familia"
+  ]
+ },
+ {
+  "id": "semi",
+  "nombre": "Semisubmarino",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/semisubmarino/",
+  "precio": "$110.000",
+  "portada": "portadas/semisubmarino.jpg",
+  "etiquetas": [
+   "mar",
+   "familia"
+  ]
+ },
+ {
+  "id": "snorkel",
+  "nombre": "Snorkel",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/snorkel/",
+  "precio": "$90.000",
+  "portada": "portadas/snorkel.jpg",
+  "etiquetas": [
+   "mar",
+   "agua"
+  ]
+ },
+ {
+  "id": "buceosai",
+  "nombre": "Buceo",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/buceo-principiantes/",
+  "precio": "$110.000",
+  "portada": "portadas/buceo-principiantes.jpg",
+  "etiquetas": [
+   "mar",
+   "agua"
+  ]
+ },
+ {
+  "id": "noche",
+  "nombre": "Noche Blanca",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/noche-blanca-catamaran/",
+  "precio": "$150.000",
+  "portada": "portadas/noche-blanca-catamaran.jpg",
+  "etiquetas": [
+   "noche"
+  ]
+ },
+ {
+  "id": "parasailing",
+  "nombre": "Parasailing",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/parasailing/",
+  "precio": "$230.000",
+  "portada": "portadas/parasailing.jpg",
+  "etiquetas": [
+   "mar",
+   "agua"
+  ]
+ },
+ {
+  "id": "yaterumba",
+  "nombre": "Yate Rumba",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/yate-rumba/",
+  "precio": "$130.000",
+  "portada": "portadas/yate-rumba.jpg",
+  "etiquetas": [
+   "noche"
+  ]
+ },
+ {
+  "id": "amanecer",
+  "nombre": "Amanecer en Pontón",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/amanecer-en-ponton/",
+  "precio": "$130.000",
+  "portada": "portadas/amanecer-en-ponton.jpg",
+  "etiquetas": [
+   "mar",
+   "pareja"
+  ]
+ },
+ {
+  "id": "vuelta",
+  "nombre": "Vuelta a la Isla en Chiva",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/vuelta-a-la-isla-chiva/",
+  "precio": "$60.000",
+  "portada": "portadas/vuelta-a-la-isla-chiva.jpg",
+  "etiquetas": [
+   "ciudad",
+   "familia"
+  ]
+ },
+ {
+  "id": "pontonpriv",
+  "nombre": "Pontón Privado",
+  "ciudad": "San Andrés",
+  "direccion": "/san-andres/ponton-privado/",
+  "precio": "Desde $1.200.000",
+  "portada": "portadas/ponton-privado.jpg",
+  "etiquetas": [
+   "mar",
+   "grupo"
+  ]
+ },
+ {
+  "id": "passday",
+  "nombre": "Pass Day",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/pass-day-playa-blanca/",
+  "precio": "$150.000",
+  "portada": "portadas/pass-day-playa-blanca.jpg",
+  "etiquetas": [
+   "mar",
+   "familia"
+  ]
+ },
+ {
+  "id": "xpress",
+  "nombre": "Acuario Xpress",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/acuario-xpress-islas-del-rosario/",
+  "precio": "$269.999",
+  "portada": "portadas/acuario-xpress-islas-del-rosario.jpg",
+  "etiquetas": [
+   "mar",
+   "agua",
+   "familia"
+  ]
+ },
+ {
+  "id": "fullday",
+  "nombre": "Full Day",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/full-day-islas-del-rosario/",
+  "precio": "$390.000",
+  "portada": "portadas/full-day-islas-del-rosario.jpg",
+  "etiquetas": [
+   "mar",
+   "agua",
+   "familia"
+  ]
+ },
+ {
+  "id": "atardecer",
+  "nombre": "Atardecer Romántico",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/atardecer-romantico-bocachica/",
+  "precio": "$140.000",
+  "portada": "portadas/atardecer-romantico-bocachica.jpg",
+  "etiquetas": [
+   "pareja",
+   "noche"
+  ]
+ },
+ {
+  "id": "chiva",
+  "nombre": "Chiva Rumbera",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/chiva-rumbera/",
+  "precio": "$75.000",
+  "portada": "portadas/chiva-rumbera.jpg",
+  "etiquetas": [
+   "noche"
+  ]
+ },
+ {
+  "id": "city",
+  "nombre": "City Tour + Castillo San Felipe",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/city-tour-castillo-san-felipe/",
+  "precio": "$95.000",
+  "portada": "portadas/city-tour-castillo-san-felipe.jpg",
+  "etiquetas": [
+   "ciudad",
+   "familia"
+  ]
+ },
+ {
+  "id": "bahia",
+  "nombre": "Bahía Nocturna",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/bahia-nocturna/",
+  "precio": "$110.000",
+  "portada": "portadas/bahia-nocturna.jpg",
+  "etiquetas": [
+   "noche",
+   "pareja"
+  ]
+ },
+ {
+  "id": "totumo",
+  "nombre": "Volcán del Totumo",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/volcan-del-totumo/",
+  "precio": "$180.000",
+  "portada": "portadas/volcan-del-totumo.jpg",
+  "etiquetas": [
+   "naturaleza",
+   "familia"
+  ]
+ },
+ {
+  "id": "mapaches",
+  "nombre": "Barú Terrestre + Mapaches",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/baru-terrestre-mapaches/",
+  "precio": "$200.000",
+  "portada": "portadas/baru-terrestre-mapaches.jpg",
+  "etiquetas": [
+   "mar",
+   "naturaleza",
+   "familia"
+  ]
+ },
+ {
+  "id": "plancton",
+  "nombre": "Plancton Luminoso + Playa Tranquila",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/plancton-luminoso-playa-tranquila/",
+  "precio": "$210.000",
+  "portada": "portadas/plancton-luminoso-playa-tranquila.jpg",
+  "etiquetas": [
+   "mar",
+   "noche",
+   "naturaleza"
+  ]
+ },
+ {
+  "id": "aviario",
+  "nombre": "Aviario Nacional + Playa Blanca",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/aviario-nacional-playa-blanca/",
+  "precio": "$220.000",
+  "portada": "portadas/aviario-nacional-playa-blanca.jpg",
+  "etiquetas": [
+   "naturaleza",
+   "mar",
+   "familia"
+  ]
+ },
+ {
+  "id": "tranqmap",
+  "nombre": "Playa Tranquila + Mapaches",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/playa-tranquila-mapaches/",
+  "precio": "$260.000",
+  "portada": "portadas/playa-tranquila-mapaches.jpg",
+  "etiquetas": [
+   "mar",
+   "naturaleza",
+   "familia"
+  ]
+ },
+ {
+  "id": "circuito",
+  "nombre": "Circuito Caribe",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/circuito-caribe-barranquilla-santa-marta/",
+  "precio": "$280.000",
+  "portada": "portadas/circuito-caribe-barranquilla-santa-marta.jpg",
+  "etiquetas": [
+   "ciudad"
+  ]
+ },
+ {
+  "id": "tranqoce",
+  "nombre": "Playa Tranquila + Oceanario + Mapaches",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/playa-tranquila-oceanario-mapaches/",
+  "precio": "$320.000",
+  "portada": "portadas/playa-tranquila-oceanario-mapaches.jpg",
+  "etiquetas": [
+   "mar",
+   "agua",
+   "naturaleza",
+   "familia"
+  ]
+ },
+ {
+  "id": "fenix",
+  "nombre": "Fénix Beach, Tierra Bomba",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/fenix-beach-tierra-bomba/",
+  "precio": "$340.000",
+  "portada": "portadas/fenix-beach-tierra-bomba.jpg",
+  "etiquetas": [
+   "mar",
+   "pareja"
+  ]
+ },
+ {
+  "id": "buceoctg",
+  "nombre": "Buceo en Islas del Rosario",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/buceo-islas-del-rosario/",
+  "precio": "$400.000",
+  "portada": "portadas/buceo-islas-del-rosario.jpg",
+  "etiquetas": [
+   "mar",
+   "agua"
+  ]
+ },
+ {
+  "id": "bora",
+  "nombre": "Bora Bora Beach Club",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/bora-bora-beach-club/",
+  "precio": "$480.000",
+  "portada": "portadas/bora-bora-beach-club.jpg",
+  "etiquetas": [
+   "mar",
+   "pareja"
+  ]
+ },
+ {
+  "id": "yates",
+  "nombre": "Yates privados en Cartagena",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/yates-privados/",
+  "precio": "Cotiza",
+  "portada": "portadas/yates-privados.jpg",
+  "etiquetas": [
+   "mar",
+   "grupo"
+  ]
+ },
+ {
+  "id": "nissi",
+  "nombre": "Club Nissi Beach",
+  "ciudad": "Cartagena",
+  "direccion": "/cartagena/club-nissi-beach-islas-del-rosario/",
+  "precio": "Desde $350.000",
+  "portada": "portadas/club-nissi-beach-islas-del-rosario.jpg",
+  "etiquetas": [
+   "mar",
+   "familia"
+  ]
+ }
+]
