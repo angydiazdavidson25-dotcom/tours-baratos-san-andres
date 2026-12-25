@@ -579,27 +579,27 @@
                 <h2>Contactanos</h2>
                 <p>Estamos en San Andres Islas listos para ayudarte a planear la mejor experiencia de tu viaje.</p>
                 <div class="contact-items">
-                    <div class="contact-item">
+                    <a class="contact-item" href="https://wa.me/573222123751" target="_blank" rel="noopener">
                         <i class="fab fa-whatsapp"></i>
                         <div>
                             <strong>WhatsApp</strong>
                             <span>+57 322 212 3751</span>
                         </div>
-                    </div>
-                    <div class="contact-item">
+                    </a>
+                    <a class="contact-item" href="https://instagram.com/touresbaratossanandres" target="_blank" rel="noopener">
                         <i class="fab fa-instagram"></i>
                         <div>
                             <strong>Instagram</strong>
                             <span>@touresbaratossanandres</span>
                         </div>
-                    </div>
-                    <div class="contact-item">
+                    </a>
+                    <a class="contact-item" href="https://tiktok.com/@touresbaratos" target="_blank" rel="noopener">
                         <i class="fab fa-tiktok"></i>
                         <div>
                             <strong>TikTok</strong>
                             <span>@touresbaratos</span>
                         </div>
-                    </div>
+                    </a>
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
@@ -613,7 +613,7 @@
                 </a>
             </div>
             <form class="contact-form" id="contactForm">
-                <h3>Escibenos</h3>
+                <h3>Escribenos</h3>
                 <div class="form-group">
                     <input type="text" placeholder="Tu nombre" required>
                 </div>
@@ -645,9 +645,9 @@
             </div>
             <p class="footer-copy">&copy; 2026 Tours Baratos San Andres - Nissi VIP Travel and Tours. Todos los derechos reservados.</p>
             <div class="footer-social">
-                <a href="https://instagram.com/touresbaratos" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://instagram.com/touresbaratossanandres" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="https://tiktok.com/@touresbaratos" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                <a href="https://facebook.com/NissiVipTravel" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://facebook.com/touresbaratos" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
                 <a href="https://wa.me/573222123751?text=Hola%20quiero%20info%20sobre%20tours" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
         </div>
@@ -743,7 +743,7 @@
                     <input type="radio" name="payMethod" value="tarjeta">
                     <span class="payment-label">
                         <strong>Tarjeta credito/debito</strong>
-                        <small>Pago seguro online</small>
+                        <small>Link de pago Bold por WhatsApp</small>
                     </span>
                 </label>
             </div>
@@ -758,10 +758,10 @@
                 <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 16px; text-align: center;">
                     <i class="fas fa-credit-card" style="font-size: 1.5rem; color: #2E6FCF; margin-bottom: 8px;"></i>
                     <p style="font-size: 0.85rem; color: #1B2A4A; font-weight: 600; margin-bottom: 4px;">Pago seguro con Bold</p>
-                    <p style="font-size: 0.75rem; color: #64748B;">Seras redirigido al checkout seguro de Bold para completar tu pago. Aceptamos todas las tarjetas, PSE, Nequi y Daviplata.</p>
+                    <p style="font-size: 0.75rem; color: #64748B;">Al confirmar, tu reserva queda registrada y te enviamos por WhatsApp un link de pago seguro Bold. Aceptamos todas las tarjetas, PSE, Nequi y Daviplata.</p>
                     <div style="display: flex; justify-content: center; gap: 12px; margin-top: 10px; align-items: center;">
-                        <img src="https://cdn-icons-png.flaticon.com/24/349/349221.png" alt="Visa" style="height:20px;">
-                        <img src="https://cdn-icons-png.flaticon.com/24/349/349228.png" alt="Mastercard" style="height:20px;">
+                        <span style="font-size:0.7rem; font-weight:800; color:#1A1F71; background:rgba(26,31,113,0.1); padding:3px 8px; border-radius:4px; font-style:italic;">VISA</span>
+                        <span style="font-size:0.7rem; font-weight:700; color:#EB001B; background:rgba(235,0,27,0.08); padding:3px 8px; border-radius:4px;">Mastercard</span>
                         <span style="font-size:0.7rem; font-weight:700; color:#6B21A8; background:rgba(107,33,168,0.1); padding:3px 8px; border-radius:4px;">PSE</span>
                         <span style="font-size:0.7rem; font-weight:700; color:#DF1D5B; background:rgba(223,29,91,0.1); padding:3px 8px; border-radius:4px;">Nequi</span>
                         <span style="font-size:0.7rem; font-weight:700; color:#E53935; background:rgba(229,57,53,0.1); padding:3px 8px; border-radius:4px;">Daviplata</span>
@@ -798,10 +798,9 @@
     </div>
 </div>
 
-<!-- Bold Checkout Widget -->
-<script src="https://checkout.bold.co/library/boldPaymentButton.js" async></script>
 <!-- jsPDF for downloadable PDF vouchers -->
 <script src="js/jspdf.min.js"></script>
+<script src="js/firebase-config.js"></script>
 <script src="js/app.js"></script>
 
 <!-- Lazy load tour card background images -->

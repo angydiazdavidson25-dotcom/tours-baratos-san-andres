@@ -797,6 +797,17 @@ img { max-width: 100%; display: block; }
     gap: 16px;
 }
 
+a.contact-item {
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: opacity 0.2s;
+}
+
+a.contact-item:hover {
+    opacity: 0.8;
+}
+
 .contact-item i {
     width: 48px;
     height: 48px;

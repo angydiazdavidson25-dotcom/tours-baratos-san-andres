@@ -1342,10 +1342,10 @@
                     <strong>Paso 1:</strong> Crea cuenta gratis en manychat.com y conecta tu Instagram Business.
                 </div>
                 <div class="content-idea">
-                    <strong>Paso 2:</strong> Configura palabras clave: cuando alguien escriba "TOURS", "PRECIOS", "INFO" â†’ respuesta automatica con catalogo.
+                    <strong>Paso 2:</strong> Configura palabras clave: cuando alguien escriba "TOURS", "PRECIOS", "INFO" → respuesta automatica con catalogo.
                 </div>
                 <div class="content-idea">
-                    <strong>Paso 3:</strong> Configura respuesta a comentarios: cuando comenten en un post â†’ DM automatico con link de reserva.
+                    <strong>Paso 3:</strong> Configura respuesta a comentarios: cuando comenten en un post → DM automatico con link de reserva.
                 </div>
                 <div class="content-idea">
                     <strong>Paso 4:</strong> Agrega boton "Enviar mensaje" en tu bio de Instagram para captar leads automaticamente.
@@ -2037,6 +2037,10 @@ var LOGO_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCA
 
 function formatCOP(n) { return "$" + n.toLocaleString('es-CO'); }
 
+// Fecha local YYYY-MM-DD (toISOString() da la fecha en UTC: en Colombia,
+// despues de las 7 PM ya seria el dia siguiente).
+function localYMD(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
 // ===== CRM =====
 function getReservations() {
     return JSON.parse(localStorage.getItem('tb_reservations') || '[]');
@@ -2596,7 +2600,7 @@ function exportCSV() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `reservas_touresbaratos_${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `reservas_touresbaratos_${localYMD(new Date())}.csv`;
     a.click();
     URL.revokeObjectURL(url);
 }
@@ -2628,7 +2632,7 @@ function loadDemoData() {
             clientDoc: String(Math.floor(Math.random() * 900000000) + 100000000),
             clientPhone: '+57 3' + String(Math.floor(Math.random() * 100000000) + 100000000),
             clientEmail: '',
-            tourDate: date.toISOString().slice(0, 10),
+            tourDate: localYMD(date),
             qty: qty,
             unitPrice: tour.price,
             total: tour.price * qty,
@@ -2704,7 +2708,7 @@ function loadReminders() {
     const data = getReservations();
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowStr = tomorrow.toISOString().slice(0, 10);
+    const tomorrowStr = localYMD(tomorrow);
 
     const upcoming = data.filter(r =>
         r.tourDate === tomorrowStr &&
@@ -2757,7 +2761,7 @@ function sendAllReminders() {
     const data = getReservations();
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowStr = tomorrow.toISOString().slice(0, 10);
+    const tomorrowStr = localYMD(tomorrow);
 
     const upcoming = data.filter(r =>
         r.tourDate === tomorrowStr &&
@@ -2933,18 +2937,18 @@ const IG_HASHTAGS = {
 };
 
 const IG_CAPTIONS = {
-    1: { emoji: 'ðŸš¤ðŸŽ¶', hook: 'El Ponton mas barato de San Andres', body: 'Musica, sol y mar de 7 colores desde nuestro ponton VIP. La mejor experiencia por solo $65,000 por persona.', cta: 'Reserva en el link de nuestra bio o escribenos por DM!' },
-    2: { emoji: 'ðŸ›¥ï¸ðŸŽ‰', hook: 'Fiesta en yate privado en el Caribe', body: 'Yate + musica + tragos + aguas cristalinas = el mejor dia de tu vida en San Andres.', cta: 'Cupos limitados! Reserva ahora en touresbaratos.com' },
-    3: { emoji: 'ðŸ ðŸŒŠ', hook: 'Acuario de San Andres: un mundo bajo el agua', body: 'Snorkel entre peces de colores, rayas y estrellas de mar. El acuario natural mas hermoso del Caribe colombiano.', cta: 'Solo $45,000. Reserva tu cupo!' },
-    4: { emoji: 'ðŸï¸â˜€ï¸', hook: 'Johnny Cay: la isla que parece un sueno', body: 'Arena blanca, coco loco en la mano y el azul mas increible que vas a ver. Esto es Johnny Cay.', cta: 'Desde $55,000. Link en bio!' },
-    5: { emoji: 'ðŸï¸ðŸ ', hook: 'El combo perfecto: Johnny Cay + Acuario', body: 'Dos paraÃ­sos en un solo dia. Playa, snorkel y la experiencia completa de San Andres.', cta: '$65,000 todo incluido. Reserva ya!' },
-    6: { emoji: 'ðŸ”µðŸŸ', hook: 'Ve el fondo del mar SIN mojarte', body: 'El Semi-Submarino te lleva al fondo del mar con ventanas panoramicas. Perfecto para toda la familia.', cta: '$110,000 por persona. Reserva en nuestra bio!' },
-    7: { emoji: 'ðŸ¤ðŸŒ™', hook: 'Noche Blanca en crucero por el Caribe', body: 'Cena buffet de mariscos, bar abierto premium y fiesta bajo las estrellas. Dress code: todo blanco.', cta: 'Evento exclusivo. Reserva tu lugar!' },
-    8: { emoji: 'ðŸ¤¿ðŸ™', hook: 'Aprende a bucear en el Caribe colombiano', body: 'Mini-curso de buceo con instructores certificados. No necesitas experiencia previa. Ve lo que hay debajo del mar de 7 colores.', cta: '$110,000 incluye todo el equipo. DM para reservar!' },
-    9: { emoji: 'ðŸª‚ðŸŒ…', hook: 'Vuela sobre el mar de San Andres', body: 'Parasailing con la mejor vista de la isla. Adrenalina pura a 100 metros de altura sobre aguas cristalinas.', cta: 'Una experiencia unica! Reserva ahora.' },
-    10: { emoji: 'ðŸŒ™âœ¨', hook: 'Paddle Board con luces LED de noche', body: 'Rema sobre aguas iluminadas con luces de neon. La experiencia nocturna mas magica de San Andres.', cta: '$220,000. Cupos limitados!' },
-    11: { emoji: 'ðŸŒˆðŸš¤', hook: 'Conoce los 7 colores del mar', body: 'Tour completo recorriendo los puntos mas iconicos de San Andres. Cada parada un color diferente.', cta: 'Reserva el tour completo en touresbaratos.com' },
-    12: { emoji: 'ðŸŒ…â›µ', hook: 'Amanecer en un ponton en medio del Caribe', body: 'Despierta con el amanecer mas hermoso del mundo flotando en aguas cristalinas. Cafe, musica suave y la brisa del mar.', cta: 'Experiencia unica. $130,000 por persona.' }
+    1: { emoji: '🚤🎶', hook: 'El Ponton mas barato de San Andres', body: 'Musica, sol y mar de 7 colores desde nuestro ponton VIP. La mejor experiencia por solo $65,000 por persona.', cta: 'Reserva en el link de nuestra bio o escribenos por DM!' },
+    2: { emoji: '🛥️🎉', hook: 'Fiesta en yate privado en el Caribe', body: 'Yate + musica + tragos + aguas cristalinas = el mejor dia de tu vida en San Andres.', cta: 'Cupos limitados! Reserva ahora en touresbaratos.com' },
+    3: { emoji: '🐠🌊', hook: 'Acuario de San Andres: un mundo bajo el agua', body: 'Snorkel entre peces de colores, rayas y estrellas de mar. El acuario natural mas hermoso del Caribe colombiano.', cta: 'Solo $45,000. Reserva tu cupo!' },
+    4: { emoji: '🏝️☀️', hook: 'Johnny Cay: la isla que parece un sueno', body: 'Arena blanca, coco loco en la mano y el azul mas increible que vas a ver. Esto es Johnny Cay.', cta: 'Desde $55,000. Link en bio!' },
+    5: { emoji: '🏝️🐠', hook: 'El combo perfecto: Johnny Cay + Acuario', body: 'Dos paraísos en un solo dia. Playa, snorkel y la experiencia completa de San Andres.', cta: '$65,000 todo incluido. Reserva ya!' },
+    6: { emoji: '🔵🐟', hook: 'Ve el fondo del mar SIN mojarte', body: 'El Semi-Submarino te lleva al fondo del mar con ventanas panoramicas. Perfecto para toda la familia.', cta: '$110,000 por persona. Reserva en nuestra bio!' },
+    7: { emoji: '🤍🌙', hook: 'Noche Blanca en crucero por el Caribe', body: 'Cena buffet de mariscos, bar abierto premium y fiesta bajo las estrellas. Dress code: todo blanco.', cta: 'Evento exclusivo. Reserva tu lugar!' },
+    8: { emoji: '🤿🐙', hook: 'Aprende a bucear en el Caribe colombiano', body: 'Mini-curso de buceo con instructores certificados. No necesitas experiencia previa. Ve lo que hay debajo del mar de 7 colores.', cta: '$110,000 incluye todo el equipo. DM para reservar!' },
+    9: { emoji: '🪂🌅', hook: 'Vuela sobre el mar de San Andres', body: 'Parasailing con la mejor vista de la isla. Adrenalina pura a 100 metros de altura sobre aguas cristalinas.', cta: 'Una experiencia unica! Reserva ahora.' },
+    10: { emoji: '🌙✨', hook: 'Paddle Board con luces LED de noche', body: 'Rema sobre aguas iluminadas con luces de neon. La experiencia nocturna mas magica de San Andres.', cta: '$220,000. Cupos limitados!' },
+    11: { emoji: '🌈🚤', hook: 'Conoce los 7 colores del mar', body: 'Tour completo recorriendo los puntos mas iconicos de San Andres. Cada parada un color diferente.', cta: 'Reserva el tour completo en touresbaratos.com' },
+    12: { emoji: '🌅⛵', hook: 'Amanecer en un ponton en medio del Caribe', body: 'Despierta con el amanecer mas hermoso del mundo flotando en aguas cristalinas. Cafe, musica suave y la brisa del mar.', cta: 'Experiencia unica. $130,000 por persona.' }
 };
 
 const IG_IDEAS = [
@@ -2957,7 +2961,7 @@ const IG_IDEAS = [
     { type: 'Reel', title: 'Cliente dice WOW', desc: 'Graba la reaccion real de un turista al ver el mar por primera vez. Contenido autentico = viral.' },
     { type: 'Story', title: 'Cuenta regresiva para Noche Blanca', desc: 'Sticker countdown para el proximo evento. Genera urgencia y FOMO.' },
     { type: 'Carrusel', title: 'Lo que incluye vs No incluye', desc: 'Educativo: que trae cada tour, que debe traer el turista. Genera confianza.' },
-    { type: 'Reel', title: 'Transicion: ropa normal a traje de bano', desc: 'Tendencia de TikTok adaptada. En la oficina â†’ en el ponton. Audio trending.' }
+    { type: 'Reel', title: 'Transicion: ropa normal a traje de bano', desc: 'Tendencia de TikTok adaptada. En la oficina → en el ponton. Audio trending.' }
 ];
 
 function initInstagram() {
@@ -3001,7 +3005,7 @@ function initInstagram() {
     const ideas = document.getElementById('igIdeas');
     if (ideas && !ideas.hasChildNodes()) {
         ideas.innerHTML = IG_IDEAS.map(i =>
-            `<div class="content-idea"><strong>[${i.type}]</strong> ${i.title} â€” ${i.desc}</div>`
+            `<div class="content-idea"><strong>[${i.type}]</strong> ${i.title} — ${i.desc}</div>`
         ).join('');
     }
 }
@@ -3101,7 +3105,7 @@ function initTikTok() {
     const ideas = document.getElementById('ttIdeas');
     if (ideas && !ideas.hasChildNodes()) {
         ideas.innerHTML = TT_IDEAS.map(i =>
-            `<div class="content-idea"><strong>[${i.type}]</strong> ${i.title} â€” ${i.desc}</div>`
+            `<div class="content-idea"><strong>[${i.type}]</strong> ${i.title} — ${i.desc}</div>`
         ).join('');
     }
 }
@@ -3710,6 +3714,7 @@ function loadUserProfile(user) {
             setupPresence();
             setupActividadFeed();
             renderUsuariosList();
+            listenWebReservations();
             refreshCurrentTab();
         });
     }).catch(function(e) {
@@ -3948,6 +3953,66 @@ function revocarUsuario(uid) {
     });
 }
 
+// --- Reservas hechas en la web publica (touresbaratos.com) ---
+// La web escribe cada reserva en "reservas_web/<codigo>". Aqui se importan a
+// Reservas + Notificaciones y se borran de la cola. Los datos vienen de
+// visitantes anonimos: se limpian antes de mostrarlos en el panel.
+var webResListenerOn = false;
+
+function cleanWebValue(v, depth) {
+    depth = depth || 0;
+    if (typeof v === 'string') return v.replace(/[<>"'`]/g, '').slice(0, 500);
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (typeof v === 'boolean') return v;
+    if (depth > 4 || v === null || v === undefined) return '';
+    if (Array.isArray(v)) return v.slice(0, 50).map(function(x) { return cleanWebValue(x, depth + 1); });
+    if (typeof v === 'object') {
+        var o = {};
+        Object.keys(v).slice(0, 60).forEach(function(k) { o[k] = cleanWebValue(v[k], depth + 1); });
+        return o;
+    }
+    return '';
+}
+
+function listenWebReservations() {
+    if (!fbDb || webResListenerOn) return;
+    webResListenerOn = true;
+    fbDb.ref('reservas_web').on('child_added', function(snap) {
+        var ref = snap.ref;
+        // Transaccion: si hay varios admins abiertos, solo uno importa cada reserva
+        ref.transaction(function(cur) {
+            if (!cur || cur.importando) return; // abortar
+            cur.importando = true;
+            return cur;
+        }, function(err, committed, after) {
+            if (err || !committed || !after || !after.val()) return;
+            var r = cleanWebValue(after.val());
+            delete r.importando;
+            r.code = cleanWebValue(snap.key);
+            r.status = 'pendiente';
+            r.total = Number(r.total) || 0;
+            r.qty = Number(r.qty) || 1;
+            var list = getReservations();
+            if (!list.some(function(x) { return x.code === r.code; })) {
+                list.unshift(r);
+                setGData('tb_reservations', list);
+                var notifs = getNotifications();
+                notifs.unshift({
+                    type: 'new_booking',
+                    code: r.code,
+                    message: 'Nueva reserva web ' + r.code + ' - ' + (r.tourName || '') + ' - ' + (r.clientName || '') + ' - ' + formatCOP(r.total) + (r.payMethod === 'tarjeta' ? ' (enviar link de pago Bold)' : ''),
+                    timestamp: new Date().toISOString(),
+                    read: false
+                });
+                setGData('tb_notifications', notifs);
+            }
+            ref.remove();
+            if (typeof renderNotifications === 'function') { try { renderNotifications(); } catch (e) {} }
+            refreshCurrentTab();
+        }, false);
+    });
+}
+
 // --- Data Helpers (localStorage + Firebase sync) ---
 function getGData(key) { return JSON.parse(localStorage.getItem(key) || '[]'); }
 function setGData(key, data) {
@@ -4148,7 +4213,7 @@ function viewServicio(id) {
 }
 
 function deleteServicio(id) {
-    if (!confirm('Â¿Eliminar este servicio?')) return;
+    if (!confirm('¿Eliminar este servicio?')) return;
     var data = loadTours().filter(function(s) { return s.id != id; });
     saveTours(data);
     renderServicios();
@@ -4491,7 +4556,7 @@ function saveVenta() {
 }
 
 function deleteVenta(id) {
-    if (!confirm('Â¿Eliminar esta venta?')) return;
+    if (!confirm('¿Eliminar esta venta?')) return;
     var data = getVentas().filter(function(v) { return v.id !== id; });
     saveVentas(data);
     renderVentas();
@@ -5140,7 +5205,7 @@ function editAgencia(id) {
 }
 
 function deleteAgencia(id) {
-    if (!confirm('Â¿Eliminar esta agencia?')) return;
+    if (!confirm('¿Eliminar esta agencia?')) return;
     saveAgencias(getAgencias().filter(function(a) { return a.id !== id; }));
     renderAgencias();
 }
@@ -5278,7 +5343,7 @@ function toggleAgVentaStatus(id) {
 }
 
 function deleteAgVenta(id) {
-    if (!confirm('Â¿Eliminar esta venta?')) return;
+    if (!confirm('¿Eliminar esta venta?')) return;
     saveAgVentas(getAgVentas().filter(function(v) { return v.id !== id; }));
     renderAgVentas();
     renderAgencias();
