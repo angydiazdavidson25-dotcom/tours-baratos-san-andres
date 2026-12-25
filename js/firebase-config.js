@@ -8,10 +8,15 @@
    (Firebase los muestra en toda web que lo usa); la seguridad la dan las reglas
    de la base de datos. Ver instrucciones en el mensaje de entrega.
 
-   Mientras se quede en null, la web sigue funcionando igual: la reserva se
-   confirma por WhatsApp, pero no llega sola al admin.
+   Si se pone en null, la web sigue funcionando igual: la reserva se confirma
+   por WhatsApp, pero no llega sola al admin.
    ======================================== */
-window.TB_FIREBASE_CONFIG = null;
+window.TB_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCA3XcM0s5xqHXWrMUQBOugokEQZhLMKXU",
+    authDomain: "tours-baratos-892b2.firebaseapp.com",
+    databaseURL: "https://tours-baratos-892b2-default-rtdb.firebaseio.com",
+    projectId: "tours-baratos-892b2"
+};
 
 /* Ejemplo (reemplaza null por algo asi):
 window.TB_FIREBASE_CONFIG = {
