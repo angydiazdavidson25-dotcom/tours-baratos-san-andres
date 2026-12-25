@@ -45,3 +45,5 @@ footer details{background:none;padding:0}footer summary{font-size:16px;padding:6
 .gal figure{flex:none;margin:0;scroll-snap-align:start}.gal video{display:block;width:100%;object-fit:cover;border-radius:var(--r);background:var(--tinta)}.alta .tira button,.alta figure{width:min(72vw,320px)}.alta .tira img,.alta video{height:clamp(440px,44vw,560px)}
 nav.m .btn{white-space:nowrap}.tres{margin-top:24px}.arena h2+p{margin-top:12px}
 @media(max-width:560px){nav.m{gap:10px;padding-left:12px}nav.m .btn{padding:8px 16px}}
+/* carga en celular */
+img[loading=lazy]:not([src*=logo]){background-color:#cfeef3}

@@ -94,3 +94,6 @@ nav{gap:22px}@media(max-width:760px){nav{gap:8px;padding-right:7px}nav .btn{padd
 @media(max-width:760px){.mas{top:8px;right:8px;width:40px;height:40px}.mas svg{width:21px;height:21px}.mas::after{inset:-4px}.plan b{padding-right:0}.hero{padding-bottom:104px}}
 @media(max-width:400px){.lema{font-size:14.5px}}
 @media(max-width:760px){.plan:has([data-mas=nissivip]) .mas{top:calc(125cqw - 48px)}}
+/* carga en celular */
+img[loading=lazy]:not([src*=logo]){background-color:#cfeef3}
+@media(min-width:761px) and (max-width:1100px){.hero{padding-bottom:150px}}

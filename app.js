@@ -44,3 +44,5 @@ function iniciar(){
     vis.onclick=e=>{if(e.target===vis||e.target.closest('button'))vis.close();}; }
 }
 if(!window.MUESTRA) iniciar();
+/* carga en celular */
+document.querySelectorAll('video[data-auto]').forEach(v=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v)});
